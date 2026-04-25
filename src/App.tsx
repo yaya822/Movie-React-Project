@@ -4,6 +4,9 @@ import { ContentGrid } from './components/ContentGrid';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import './App.css';
+import {Route,Routes} from 'react-router-dom';
+import SignIn from "./components/SignIn";
+import SignUp from "./components/SignUp";
 
 // Sample data for games
 const GAMES = [
@@ -107,7 +110,8 @@ function App() {
   return (
     <>
       <Header />
-      <main>
+      <Routes>
+        <Route path="/" element={ <main>
         <Hero />
         <ContentGrid
           id="games"
@@ -134,7 +138,13 @@ function App() {
           onDiscoverClick={handleDiscoverClick}
         />
         <Contact />
-      </main>
+        
+      </main>} />.
+
+      <Route path="/signin" element={<SignIn />}/>
+      <Route path="/signup" element={<SignUp />}/>
+        </Routes>
+     
       <Footer />
     </>
   );
