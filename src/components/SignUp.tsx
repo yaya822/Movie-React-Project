@@ -4,6 +4,7 @@ import { Form, useNavigate } from 'react-router-dom';
 import { auth, db } from '../firebase/FirebaseConfig';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
 import {doc,setDoc} from 'firebase/firestore'
+import { GoogleAuthProvider,signInWithPopup } from "firebase/auth";
 import './SignUp.css';
 
 /* ── Icons ── */
@@ -118,6 +119,20 @@ export const SignUp = () => {
       ? `signup-strength-seg ${map[strength.score]}`
       : 'signup-strength-seg';
   };
+  const handleGoogle = async (e) => {
+  e.preventDefault();
+
+  try {
+    const provider = new GoogleAuthProvider();
+    const result = await signInWithPopup(auth, provider);
+
+    console.log(result.user); 
+
+    navigate('/');
+  } catch (error) {
+    console.log(error);
+  }
+};
 
   if (success) return (
     <div className="signup-page">
@@ -140,6 +155,7 @@ export const SignUp = () => {
   );
 
   return (
+    
     <div className="signup-page">
       {/* Background */}
       <div className="signup-bg">
@@ -256,7 +272,7 @@ export const SignUp = () => {
 
           {/* Social */}
           <div className="signup-social">
-            <button className="signup-social-btn"><GoogleIcon /> Google</button>
+            <button className="signup-social-btn" onClick={handleGoogle}><GoogleIcon /> Google</button>
             <button className="signup-social-btn"><DiscordIcon /> Discord</button>
           </div>
         </div>

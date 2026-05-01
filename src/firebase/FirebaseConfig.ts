@@ -3,18 +3,18 @@ import { getAuth, GoogleAuthProvider } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyARY8HfCTLuRqgC0kMqApLv7grgNbirUYA",
-  authDomain: "react-school-project-8e9aa.firebaseapp.com",       
-  projectId: "react-school-project-8e9aa",
-  storageBucket: "react-school-project-8e9aa.firebasestorage.app", 
-  messagingSenderId: "257302555154",
-  appId: "1:257302555154:web:a08331a25a9316a8c242cb",
-  measurementId: "G-VMTRF4ET79"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,       
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET, 
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENTID
 };
 
-// ✅ Évite l'erreur "App already exists"
 const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
 
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 export const googleProvider = new GoogleAuthProvider();
+export default app 

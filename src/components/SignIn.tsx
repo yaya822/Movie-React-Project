@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { auth } from '../firebase/FirebaseConfig'; // T-aked mn smiyat l-folder
-import { signInWithEmailAndPassword } from 'firebase/auth';
+import { GoogleAuthProvider, signInWithEmailAndPassword,signInWithPopup } from 'firebase/auth';
 import './SignIn.css';
 
 /* ── Icons ── */
@@ -77,6 +77,21 @@ export const SignIn = () => {
         console.error(err.message);
       }
   }
+
+   const handleGoogle = async (e) => {
+  e.preventDefault();
+
+  try {
+    const provider = new GoogleAuthProvider();
+    const result = await signInWithPopup(auth, provider);
+
+    console.log(result.user); 
+
+    navigate('/'); 
+  } catch (error) {
+    console.log(error);
+  }
+};
 
   return (
     <div className="signin-page">
@@ -161,7 +176,7 @@ export const SignIn = () => {
 
           {/* Social */}
           <div className="signin-social">
-            <button className="signin-social-btn"><GoogleIcon /> Google</button>
+            <button className="signin-social-btn" onClick={handleGoogle}><GoogleIcon /> Google</button>
             <button className="signin-social-btn"><DiscordIcon /> Discord</button>
           </div>
         </div>
