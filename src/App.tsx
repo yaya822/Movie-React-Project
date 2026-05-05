@@ -7,6 +7,9 @@ import './App.css';
 import {Route,Routes} from 'react-router-dom';
 import SignIn from "./components/SignIn";
 import SignUp from "./components/SignUp";
+import ResetPassword from "./components/ResetPassword"
+import MainLayout from './components/MainLayout';
+
 
 // Sample data for games
 const GAMES = [
@@ -109,8 +112,9 @@ function App() {
 
   return (
     <>
-      <Header />
       <Routes>
+        <Route element={<MainLayout />}>
+
         <Route path="/" element={ <main>
         <Hero />
         <ContentGrid
@@ -140,15 +144,15 @@ function App() {
         <Contact />
         
       </main>} />.
+      </Route>
 
       <Route path="/signin" element={<SignIn />}/>
       <Route path="/signup" element={<SignUp />}/>
-        </Routes>
-     
-      <Footer />
+      <Route path="/signin/reset" element={<ResetPassword/>}/>
+      </Routes>
+
     </>
   );
 }
 
 export default App;
-
